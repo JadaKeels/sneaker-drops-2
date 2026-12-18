@@ -1,22 +1,24 @@
-package com.pluralsight.sneakerdrops2.controllers;
+package com.example.sneakerdrops2.controllers;
 
-import com.pluralsight.sneakerdrops2.models.Sneaker;
+import com.example.sneakerdrops2.models.Sneaker;
+import com.example.sneakerdrops2.service.SneakerService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @RequestMapping("/sneakers")
 public class SneakerController {
-
+    private final SneakerService sneakerService;
+    public SneakerController(SneakerService sneakerService) {
+        this.sneakerService = sneakerService;
+    }
     @GetMapping
     public List<Sneaker> getAll() {
-
-        List<Sneaker> sneakers = new ArrayList<>();
+        return sneakerService.getAll();
+    }
+}
 
         sneakers.add(new Sneaker(
                 1,
