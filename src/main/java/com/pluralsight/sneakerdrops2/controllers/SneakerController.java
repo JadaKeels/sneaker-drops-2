@@ -2,59 +2,69 @@ package com.example.sneakerdrops2.controllers;
 
 import com.example.sneakerdrops2.models.Sneaker;
 import com.example.sneakerdrops2.service.SneakerService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
-@RequestMapping("/sneakers")
+@RequestMapping("/api/sneakers")
 public class SneakerController {
+
     private final SneakerService sneakerService;
+
+    // Constructor
     public SneakerController(SneakerService sneakerService) {
         this.sneakerService = sneakerService;
     }
+
+    // GET: Retrieve all sneakers
     @GetMapping
-    public List<Sneaker> getAll() {
-        return sneakerService.getAll();
+    public List<Sneaker> getAllSneakers() {
+        return sneakerService.getAllSneakers();
     }
-}
 
-        sneakers.add(new Sneaker(
-                1,
-                "Nike",
-                "Air Max 90",
-                new BigDecimal("130.00")
-        ));
+    // GET: Retrieve sneaker by ID
+    @GetMapping("/{sneakerId}")
+    public ResponseEntity<Sneaker> getSneakerById(
+            @PathVariable int sneakerId) {
 
-        sneakers.add(new Sneaker(
-                2,
-                "Nike",
-                "Air Jordan 1 High",
-                new BigDecimal("180.00")
-        ));
+        Sneaker sneaker = sneakerService.getSneakerById(sneakerId);
 
-        sneakers.add(new Sneaker(
-                3,
-                "Lacoste",
-                "Carnaby",
-                new BigDecimal("100.00")
-        ));
+        if (sneaker == null) {
+            return ResponseEntity.notFound().build();
+        }
 
-        sneakers.add(new Sneaker(
-                4,
-                "New Balance",
-                "990",
-                new BigDecimal("200.00")
-        ));
+        return ResponseEntity.ok(sneaker);
+    }
 
-        sneakers.add(new Sneaker(
-                5,
-                "Fila",
-                "Disruptor",
-                new BigDecimal("150.00")
-        ));
+    // POST: Add a new sneaker
+    @PostMapping
+    public ResponseEntity<Sneaker> addSneaker(
+            @RequestBody Sneaker sneaker) {
 
-        return sneakers;
+        sneakerService.addSneaker(sneaker);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(sneaker);
+    }
+
+    // DELETE: Remove sneaker by ID
+    @DeleteMapping("/{sneakerId}")
+    public ResponseEntity<Void> deleteSneaker(
+            @PathVariable int sneakerId) {
+
+        Sneaker sneaker = sneakerService.getSneakerById(sneakerId);
+
+        if (sneaker == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        sneakerService.deleteSneaker(sneakerId);
+
+        return ResponseEntity.noContent().build();
     }
 }

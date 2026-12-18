@@ -1,7 +1,8 @@
-package com.pluralsight.sneakerdrops2.models;
+package com.example.sneakerdrops2.models;
 
 public class Brand {
 
+    // Fields
     private int brandId;
     private String name;
     private Headquarters headquarters;
@@ -11,8 +12,7 @@ public class Brand {
     }
 
     // Parameterized Constructor
-    public Brand(int brandId, String name,
-                 Headquarters headquarters) {
+    public Brand(int brandId, String name, Headquarters headquarters) {
         this.brandId = brandId;
         this.name = name;
         this.headquarters = headquarters;

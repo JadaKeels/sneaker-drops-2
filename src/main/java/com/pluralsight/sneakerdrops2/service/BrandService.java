@@ -2,20 +2,47 @@ package com.example.sneakerdrops2.service;
 
 import com.example.sneakerdrops2.models.Brand;
 import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class BrandService {
-    private final List<Brand> brands;
+
+    private final List<Brand> brands = new ArrayList<>();
+
+    // Constructor
     public BrandService() {
-        brands = new ArrayList<>();
-        brands.add(new Brand(1, "Nike"));
-        brands.add(new Brand(2, "Adidas"));
-        brands.add(new Brand(3, "Jordan"));
-        brands.add(new Brand(4, "New Balance"));
     }
-    public List<Brand> getAll() {
+
+    // Retrieve all brands
+    public List<Brand> getAllBrands() {
         return brands;
+    }
+
+    // Retrieve brand by ID
+    public Brand getBrandById(int brandId) {
+
+        for (Brand brand : brands) {
+
+            if (brand.getBrandId() == brandId) {
+                return brand;
+            }
+        }
+
+        return null;
+    }
+
+    // Add a new brand
+    public void addBrand(Brand brand) {
+        brands.add(brand);
+    }
+
+    // Delete a brand by ID
+    public void deleteBrand(int brandId) {
+
+        brands.removeIf(
+                brand -> brand.getBrandId() == brandId
+        );
     }
 }
