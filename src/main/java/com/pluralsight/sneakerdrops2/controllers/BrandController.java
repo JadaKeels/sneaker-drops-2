@@ -1,21 +1,24 @@
-package com.pluralsight.sneakerdrops2.controllers;
+package com.example.sneakerdrops2.controllers;
 
-import com.pluralsight.sneakerdrops2.models.Brand;
-import com.pluralsight.sneakerdrops2.models.Headquarters;
-
+import com.example.sneakerdrops2.models.Brand;
+import com.example.sneakerdrops2.service.BrandService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @RequestMapping("/brands")
 public class BrandController {
-
+    private final BrandService brandService;
+    public BrandController(BrandService brandService) {
+        this.brandService = brandService;
+    }
     @GetMapping
     public List<Brand> getAll() {
+        return brandService.getAll();
+    }
+}
 
         List<Brand> brands = new ArrayList<>();
 
